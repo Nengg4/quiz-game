@@ -1,0 +1,1510 @@
+/* =========================================================
+   RESET DASAR
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   BODY UTAMA
+========================================================= */
+
+body{
+  background:linear-gradient(135deg,#0f172a,#1e3c72,#2563eb);
+  color:white;
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+}
+
+/* =========================================================
+   MATRIX BACKGROUND
+========================================================= */
+
+#matrix{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  z-index:-2;
+
+  background:black;
+}
+
+/* =========================================================
+   PARTICLE BACKGROUND
+========================================================= */
+
+.particles{
+  position:fixed;
+
+  width:100%;
+  height:100%;
+
+  background-image:
+  radial-gradient(white 1px, transparent 1px);
+
+  background-size:40px 40px;
+
+  opacity:0.15;
+
+  z-index:-1;
+
+  animation:moveBg 15s linear infinite;
+}
+
+@keyframes moveBg{
+
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(40px);
+  }
+
+}
+
+/* =========================================================
+   CONTAINER UTAMA
+========================================================= */
+
+.container{
+
+  position:relative;
+  z-index:2;
+
+  width:90%;
+  max-width:750px;
+
+  text-align:center;
+
+  background:rgba(255,255,255,0.08);
+
+  padding:40px;
+
+  border-radius:25px;
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:
+  0 0 30px rgba(0,0,0,0.4);
+
+  animation:fadeIn 0.5s ease;
+}
+
+/* =========================================================
+   CLASS UMUM
+========================================================= */
+
+.hidden{
+  display:none;
+}
+
+h1{
+  margin-bottom:25px;
+
+  font-size:38px;
+
+  text-shadow:
+  0 0 15px cyan;
+}
+
+/* =========================================================
+   BUTTON UMUM
+========================================================= */
+
+button{
+
+  padding:15px;
+
+  border:none;
+  border-radius:15px;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  color:white;
+
+  background:
+  linear-gradient(45deg,#00c6ff,#0072ff);
+
+  transition:0.3s;
+
+  box-shadow:
+  0 0 15px rgba(0,198,255,0.5);
+}
+
+button:hover{
+
+  transform:scale(1.05);
+
+  box-shadow:
+  0 0 30px rgba(0,114,255,1);
+}
+
+/* =========================================================
+   MENU UTAMA
+========================================================= */
+
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* =========================================================
+   ABOUT SECTION
+========================================================= */
+
+.about{
+
+  margin-bottom:20px;
+
+  font-size:18px;
+
+  line-height:1.8;
+}
+
+/* =========================================================
+   ESSAY BOX
+========================================================= */
+
+.essay{
+
+  margin-top:20px;
+
+  padding:20px;
+
+  border-radius:15px;
+
+  line-height:1.9;
+
+  font-size:17px;
+
+  text-align:justify;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border-left:
+  5px solid cyan;
+}
+
+/* =========================================================
+   HERO IMAGE
+========================================================= */
+
+.hero-img{
+
+  width:170px;
+
+  margin-bottom:20px;
+
+  filter:
+  drop-shadow(0 0 20px cyan);
+
+  animation:
+  float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================================================
+   FADE IN ANIMATION
+========================================================= */
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+#timer{
+
+  margin-bottom:15px;
+
+  font-size:22px;
+
+  font-weight:bold;
+
+  color:#ffeb3b;
+}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.progress-container{
+
+  width:100%;
+  height:15px;
+
+  margin-bottom:25px;
+
+  border-radius:20px;
+
+  background:
+  rgba(255,255,255,0.2);
+}
+
+#progressBar{
+
+  width:0%;
+  height:100%;
+
+  border-radius:20px;
+
+  background:
+  linear-gradient(90deg,#00ffcc,#00c6ff);
+
+  transition:0.3s;
+}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+#loadingScreen{
+
+  position:fixed;
+
+  width:100%;
+  height:100%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:999;
+
+  font-size:35px;
+
+  color:cyan;
+
+  background:black;
+
+  animation:
+  fadeOut 3s forwards;
+}
+
+@keyframes fadeOut{
+
+  0%{
+    opacity:1;
+  }
+
+  80%{
+    opacity:1;
+  }
+
+  100%{
+    opacity:0;
+    visibility:hidden;
+  }
+
+}
+
+/* =========================================================
+   HOME PAGE LAYOUT
+========================================================= */
+
+.home-layout{
+  max-width:1000px;
+  width:95%;
+}
+
+/* =========================================================
+   HOME TITLE
+========================================================= */
+
+.home-title{
+  margin-bottom:40px;
+}
+
+.home-title h1{
+
+  font-size:42px;
+
+  text-align:center;
+
+  letter-spacing:2px;
+
+  color:white;
+
+  text-shadow:
+  0 0 15px #00c6ff;
+}
+
+/* =========================================================
+   HOME CONTENT
+========================================================= */
+
+.home-content{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:50px;
+
+  flex-wrap:wrap;
+}
+
+/* =========================================================
+   MENU BOX
+========================================================= */
+
+.menu-box{
+
+  flex:1;
+
+  min-width:250px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:20px;
+}
+
+/* =========================================================
+   CHARACTER BOX
+========================================================= */
+
+.character-box{
+
+  flex:1;
+
+  min-width:400px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+}
+
+/* =========================================================
+   QUIZ MENU LAYOUT
+========================================================= */
+
+.quiz-layout{
+
+  max-width:1100px;
+
+  width:95%;
+}
+
+/* =========================================================
+   QUIZ TITLE
+========================================================= */
+
+.quiz-title{
+  margin-bottom:40px;
+}
+
+.quiz-title h1{
+
+  font-size:42px;
+
+  color:white;
+
+  text-shadow:
+  0 0 20px cyan;
+}
+
+/* =========================================================
+   QUIZ CONTENT
+========================================================= */
+
+.quiz-content{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:50px;
+
+  flex-wrap:wrap;
+}
+
+/* =========================================================
+   QUIZ MENU BOX
+========================================================= */
+
+.quiz-menu-box{
+
+  flex:1;
+
+  min-width:250px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:25px;
+}
+
+/* =========================================================
+   QUIZ ANIMATION BOX
+========================================================= */
+
+.quiz-animation-box{
+
+  flex:1;
+
+  min-width:300px;
+
+  height:350px;
+
+  position:relative;
+}
+
+/* =========================================================
+   LANGUAGE CARD
+========================================================= */
+
+.lang{
+
+  position:absolute;
+
+  width:130px;
+  height:130px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border-radius:25px;
+
+  backdrop-filter:blur(12px);
+
+  border:
+  2px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+  0 0 25px rgba(0,255,255,0.4);
+
+  transition:0.4s;
+}
+
+/* =========================================================
+   LANGUAGE IMAGE
+========================================================= */
+
+.lang img{
+
+  width:80px;
+  height:80px;
+
+  object-fit:contain;
+}
+
+/* =========================================================
+   PYTHON FLOAT
+========================================================= */
+
+.python-float{
+
+  top:10px;
+  left:40px;
+
+  animation:
+  floatPython 4s ease-in-out infinite;
+}
+
+/* =========================================================
+   CPP FLOAT
+========================================================= */
+
+.cpp-float{
+
+  top:120px;
+  right:20px;
+
+  animation:
+  floatCpp 5s ease-in-out infinite;
+}
+
+/* =========================================================
+   JAVA FLOAT
+========================================================= */
+
+.java-float{
+
+  bottom:10px;
+  left:120px;
+
+  animation:
+  floatJava 4.5s ease-in-out infinite;
+}
+
+/* =========================================================
+   HOVER LANGUAGE CARD
+========================================================= */
+
+.lang:hover{
+
+  transform:scale(1.12);
+
+  box-shadow:
+  0 0 30px cyan,
+  0 0 60px #00c6ff,
+  0 0 90px #2563eb;
+}
+
+/* =========================================================
+   FLOAT PYTHON
+========================================================= */
+
+@keyframes floatPython{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:
+    translateY(-18px)
+    rotate(3deg);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* =========================================================
+   FLOAT CPP
+========================================================= */
+
+@keyframes floatCpp{
+
+  0%{
+    transform:translateX(0px);
+  }
+
+  50%{
+    transform:
+    translateX(-18px)
+    rotate(-3deg);
+  }
+
+  100%{
+    transform:translateX(0px);
+  }
+
+}
+
+/* =========================================================
+   FLOAT JAVA
+========================================================= */
+
+@keyframes floatJava{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:
+    translateY(-20px)
+    rotate(2deg);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* =========================================================
+   QUIZ BUTTON MODERN
+========================================================= */
+
+.quiz-btn{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:18px;
+
+  padding:18px 22px;
+
+  border:none;
+
+  border-radius:20px;
+
+  cursor:pointer;
+
+  font-size:22px;
+
+  font-weight:bold;
+
+  color:white;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(12px);
+
+  border:
+  2px solid rgba(255,255,255,0.15);
+
+  transition:0.4s;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+/* =========================================================
+   QUIZ BUTTON IMAGE
+========================================================= */
+
+.quiz-btn img{
+
+  width:45px;
+  height:45px;
+
+  object-fit:contain;
+}
+
+/* =========================================================
+   QUIZ BUTTON HOVER
+========================================================= */
+
+.quiz-btn:hover{
+
+  transform:
+  translateX(10px)
+  scale(1.03);
+}
+
+/* =========================================================
+   PYTHON BUTTON GLOW
+========================================================= */
+
+.python-btn:hover{
+
+  box-shadow:
+  0 0 20px #ffd43b,
+  0 0 40px #306998,
+  0 0 60px #306998;
+}
+
+/* =========================================================
+   CPP BUTTON GLOW
+========================================================= */
+
+.cpp-btn:hover{
+
+  box-shadow:
+  0 0 20px #00c6ff,
+  0 0 40px #0072ff,
+  0 0 60px #0072ff;
+}
+
+/* =========================================================
+   JAVA BUTTON GLOW
+========================================================= */
+
+.java-btn:hover{
+
+  box-shadow:
+  0 0 20px #ff7b00,
+  0 0 40px #ff3c00,
+  0 0 60px #ff3c00;
+}
+
+/* =========================================================
+   BUTTON LIGHT EFFECT
+========================================================= */
+
+.quiz-btn::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+
+  transition:0.6s;
+}
+
+.quiz-btn:hover::before{
+  left:100%;
+}
+
+/* =========================================================
+   BACK BUTTON MODERN
+========================================================= */
+
+.back-modern{
+
+  margin-top:15px;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:15px;
+
+  color:white;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  background:
+  linear-gradient(45deg,#ff416c,#ff4b2b);
+}
+
+.back-modern:hover{
+
+  transform:scale(1.05);
+
+  box-shadow:
+  0 0 20px #ff416c;
+}
+
+/* =========================================================
+   COMPUTER LAB
+========================================================= */
+
+.computer-lab{
+
+  position:relative;
+
+  width:100%;
+
+  max-width:520px;
+
+  animation:
+  labFloat 5s ease-in-out infinite;
+}
+
+/* =========================================================
+   LAB PHOTO
+========================================================= */
+
+.lab-photo{
+
+  width:100%;
+  height:340px;
+
+  object-fit:cover;
+
+  border-radius:25px;
+
+  border:
+  2px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+  0 0 30px rgba(0,255,255,0.35),
+  0 0 60px rgba(37,99,235,0.25);
+
+  transition:0.4s;
+}
+
+/* =========================================================
+   LAB OVERLAY
+========================================================= */
+
+.lab-overlay{
+
+  position:absolute;
+
+  inset:0;
+
+  border-radius:25px;
+
+  background:
+  linear-gradient(
+    135deg,
+    rgba(0,255,255,0.15),
+    rgba(37,99,235,0.2)
+  );
+
+  animation:
+  overlayMove 4s infinite alternate;
+}
+
+/* =========================================================
+   LAB HOVER
+========================================================= */
+
+.computer-lab:hover .lab-photo{
+
+  transform:scale(1.03);
+
+  box-shadow:
+  0 0 40px cyan,
+  0 0 80px #00c6ff,
+  0 0 120px #2563eb;
+}
+
+/* =========================================================
+   LAB FLOAT
+========================================================= */
+
+@keyframes labFloat{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* =========================================================
+   OVERLAY MOVE
+========================================================= */
+
+@keyframes overlayMove{
+
+  0%{
+    opacity:0.4;
+  }
+
+  100%{
+    opacity:0.8;
+  }
+
+}
+
+/* =========================================================
+   FINISH PAGE
+========================================================= */
+
+.finish-layout{
+
+  max-width:850px;
+
+  width:95%;
+}
+
+/* =========================================================
+   FINISH LOGO
+========================================================= */
+
+.finish-logo{
+  margin:25px 0;
+}
+
+.finish-logo img{
+
+  width:120px;
+  height:120px;
+
+  object-fit:contain;
+
+  filter:
+  drop-shadow(0 0 20px cyan);
+
+  animation:
+  logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard{
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:20px;
+
+  flex-wrap:wrap;
+
+  margin-top:25px;
+  margin-bottom:35px;
+}
+
+/* =========================================================
+   DASHBOARD CARD
+========================================================= */
+
+.dashboard-card{
+
+  width:200px;
+
+  padding:25px;
+
+  border-radius:20px;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  2px solid rgba(255,255,255,0.15);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 0 20px rgba(0,255,255,0.2);
+
+  transition:0.4s;
+}
+
+.dashboard-card:hover{
+  transform:translateY(-8px);
+}
+
+/* =========================================================
+   DASHBOARD TEXT
+========================================================= */
+
+.dashboard-card h2{
+
+  font-size:45px;
+
+  margin-bottom:10px;
+}
+
+.dashboard-card p{
+  font-size:18px;
+}
+
+/* =========================================================
+   DASHBOARD COLORS
+========================================================= */
+
+.benar h2{
+  color:#00ff99;
+}
+
+.salah h2{
+  color:#ff4b5c;
+}
+
+.nilai h2{
+  color:#ffd43b;
+}
+
+/* =========================================================
+   FINISH BUTTONS
+========================================================= */
+
+.finish-buttons{
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:20px;
+
+  flex-wrap:wrap;
+}
+
+/* =========================================================
+   QUIZ MODERN
+========================================================= */
+
+.quiz-modern{
+
+  max-width:1100px;
+
+  width:95%;
+}
+
+/* =========================================================
+   QUIZ HEADER
+========================================================= */
+
+.quiz-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:25px;
+
+  flex-wrap:wrap;
+}
+
+/* =========================================================
+   QUIZ LOGO
+========================================================= */
+
+.quiz-logo-box{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:15px;
+}
+
+.quiz-logo-box img{
+
+  width:70px;
+  height:70px;
+
+  object-fit:contain;
+
+  filter:
+  drop-shadow(0 0 15px cyan);
+}
+
+.quiz-logo-box h2{
+
+  font-size:32px;
+
+  color:white;
+
+  text-shadow:
+  0 0 15px cyan;
+}
+
+/* =========================================================
+   QUIZ NUMBER
+========================================================= */
+
+.quiz-number{
+
+  font-size:24px;
+
+  font-weight:bold;
+
+  color:white;
+}
+
+/* =========================================================
+   QUIZ BODY
+========================================================= */
+
+.quiz-body{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:50px;
+
+  flex-wrap:wrap;
+}
+
+/* =========================================================
+   ANSWER SIDE
+========================================================= */
+
+.answers-side{
+
+  flex:1;
+
+  min-width:280px;
+}
+
+/* =========================================================
+   ANSWER BUTTON
+========================================================= */
+
+.answerBtn{
+
+  display:block;
+
+  width:100%;
+
+  margin-bottom:18px;
+
+  padding:18px;
+
+  border:none;
+
+  border-radius:15px;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  color:white;
+
+  font-size:20px;
+
+  text-align:left;
+
+  border:
+  2px solid rgba(255,255,255,0.15);
+
+  backdrop-filter:blur(10px);
+
+  transition:0.3s;
+}
+
+.answerBtn:hover{
+
+  transform:translateX(8px);
+
+  box-shadow:
+  0 0 20px cyan;
+}
+
+/* =========================================================
+   SELECTED ANSWER
+========================================================= */
+
+.selected{
+
+  background:
+  linear-gradient(45deg,#00c6ff,#0072ff)
+  !important;
+}
+
+/* =========================================================
+   QUESTION SIDE
+========================================================= */
+
+.question-side{
+
+  flex:1;
+
+  min-width:280px;
+
+  text-align:center;
+}
+
+/* =========================================================
+   QUESTION TEXT
+========================================================= */
+
+#questionText{
+
+  font-size:28px;
+
+  line-height:1.6;
+
+  margin-bottom:40px;
+
+  text-shadow:
+  0 0 10px rgba(255,255,255,0.3);
+}
+
+/* =========================================================
+   NEXT BUTTON
+========================================================= */
+
+#nextBtn{
+
+  width:180px;
+
+  font-size:22px;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET & MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+  .home-content{
+    flex-direction:column;
+  }
+
+  .quiz-content{
+    flex-direction:column;
+  }
+
+  .quiz-body{
+    flex-direction:column-reverse;
+  }
+
+  .quiz-header{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .dashboard{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .home-title h1{
+    font-size:30px;
+  }
+
+  .quiz-title h1{
+    font-size:30px;
+  }
+
+  #questionText{
+    font-size:22px;
+  }
+
+  .quiz-animation-box{
+    height:300px;
+  }
+
+  .lang{
+    font-size:20px;
+  }
+
+  .computer-lab{
+    max-width:320px;
+  }
+
+  .lab-photo{
+    height:230px;
+  }
+
+}
+
+/* =========================================
+   QUIZ STYLE SESUAI DIAGRAM
+========================================= */
+
+.quiz-modern{
+  max-width:1100px;
+  width:95%;
+}
+
+/* HEADER */
+
+.quiz-header-modern{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:40px;
+}
+
+#quizTitle{
+  font-size:40px;
+  text-shadow:0 0 15px cyan;
+}
+
+#questionNumber{
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* BODY */
+
+.quiz-body-modern{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:60px;
+
+  min-height:400px;
+}
+
+/* LEFT SIDE */
+
+.answers-side-modern{
+  flex:1;
+
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* ANSWER BUTTON */
+
+.answerBtn{
+  width:100%;
+
+  padding:18px;
+
+  border:none;
+  border-radius:12px;
+
+  font-size:22px;
+
+  text-align:left;
+
+  background:rgba(255,255,255,0.08);
+
+  color:white;
+
+  border:2px solid rgba(255,255,255,0.15);
+
+  transition:0.3s;
+}
+
+.answerBtn:hover{
+  transform:translateX(8px);
+
+  box-shadow:
+  0 0 20px cyan;
+}
+
+/* SELECTED */
+
+.selected{
+  background:
+  linear-gradient(45deg,#00c6ff,#0072ff)
+  !important;
+}
+
+/* RIGHT SIDE */
+
+.question-side-modern{
+  flex:1;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  gap:40px;
+}
+
+/* QUESTION TEXT */
+
+#questionText{
+  font-size:34px;
+
+  text-align:center;
+
+  line-height:1.5;
+}
+
+/* NEXT BUTTON */
+
+#nextBtn{
+  width:180px;
+
+  font-size:24px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  .quiz-header-modern{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .quiz-body-modern{
+    flex-direction:column;
+  }
+
+  #questionText{
+    font-size:26px;
+  }
+
+}
+
+/* =========================================
+   QUIZ TITLE + LOGO
+========================================= */
+
+.quiz-title-box{
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:12px;
+}
+
+.quiz-title-box img{
+
+  width:70px;
+  height:70px;
+
+  object-fit:contain;
+
+  filter:
+  drop-shadow(0 0 15px cyan);
+
+  animation:
+  logoFloat 3s ease-in-out infinite;
+}

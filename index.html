@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Game Pemrograman Berbasis Web</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MATRIX BACKGROUND -->
+  <canvas id="matrix"></canvas>
+
+  <!-- PARTICLES -->
+  <div class="particles"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen">
+    <h1>LOADING GAME...</h1>
+  </div>
+
+  <!-- =========================
+       AUDIO
+  ========================== -->
+
+  <!-- ROOM AMBIENCE -->
+<audio id="roomAmbience" loop preload="auto">
+
+  <source
+  src="https://cdn.pixabay.com/audio/2023/06/27/audio_7f6d58a9bb.mp3"
+  type="audio/mp3">
+
+</audio>
+
+  <!-- PROGRAMMER AMBIENCE -->
+  <audio id="codingSound" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b6d2f5f.mp3?filename=keyboard-typing-5997.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- CYBER AMBIENCE -->
+  <audio id="cyberSound" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=future-bass-beat-14627.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- CLICK -->
+  <audio id="clickSound" preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- CORRECT -->
+  <audio id="correctSound" preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- WRONG -->
+  <audio id="wrongSound" preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=future-bass-beat-14627.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- =========================
+       HOME PAGE
+  ========================== -->
+
+  <div class="container home-layout" id="homePage">
+
+    <!-- TITLE -->
+    <div class="home-title">
+      <h1>GAME PEMROGRAMAN BERBASIS WEB</h1>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="home-content">
+
+      <!-- LEFT MENU -->
+      <div class="menu-box">
+
+        <button onclick="showQuizMenu()">
+          Mulai Game
+        </button>
+
+        <button onclick="showAbout()">
+          Tentang
+        </button>
+
+        <button onclick="exitGame()">
+          Keluar
+        </button>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="character-box">
+
+        <div class="computer-lab">
+
+          <img
+            class="lab-photo"
+            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop"
+            alt="Computer Lab">
+
+          <div class="lab-overlay"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       ABOUT PAGE
+  ========================== -->
+
+  <div class="container hidden" id="aboutPage">
+
+    <h1>Tentang</h1>
+
+    <p class="about">
+      Game ini dibuat untuk tugas besar mata kuliah
+      Grafika Komputer dan Multimedia.
+    </p>
+
+    <p class="essay">
+      Multimedia interaktif ini dirancang sebagai media pembelajaran modern
+      yang menggabungkan elemen visual, audio, dan interaksi pengguna
+      untuk meningkatkan pengalaman belajar pemrograman berbasis web.
+
+      Dengan konsep game edukasi, pengguna dapat belajar sambil bermain
+      melalui tantangan kuis yang menarik dan interaktif.
+
+      Desain futuristik, efek animasi, serta suara interaktif menciptakan
+      pengalaman belajar yang lebih hidup, modern, dan tidak membosankan.
+
+      Sistem ini mendukung pembelajaran mandiri sekaligus melatih logika,
+      konsentrasi, dan kemampuan berpikir cepat dalam memahami bahasa
+      pemrograman Python, C++, dan Java.
+    </p>
+
+    <button onclick="goHome()">
+      Kembali
+    </button>
+
+  </div>
+
+  <!-- =========================
+       QUIZ MENU
+  ========================== -->
+
+  <div class="container hidden quiz-layout" id="quizMenu">
+
+    <!-- TITLE -->
+    <div class="quiz-title">
+      <h1>Pilih Kuis</h1>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="quiz-content">
+
+      <!-- LEFT MENU -->
+      <div class="quiz-menu-box">
+
+        <!-- PYTHON -->
+        <button class="quiz-btn python-btn"
+                onclick="startQuiz('python')">
+
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png">
+
+          <span>Python Quiz</span>
+
+        </button>
+
+        <!-- C++ -->
+        <button class="quiz-btn cpp-btn"
+                onclick="startQuiz('cpp')">
+
+          <img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png">
+
+          <span>C++ Quiz</span>
+
+        </button>
+
+        <!-- JAVA -->
+        <button class="quiz-btn java-btn"
+                onclick="startQuiz('java')">
+
+          <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png">
+
+          <span>Java Quiz</span>
+
+        </button>
+
+        <!-- BACK -->
+        <button class="back-modern"
+                onclick="goHome()">
+
+          ⬅ Kembali
+
+        </button>
+
+      </div>
+
+      <!-- RIGHT ANIMATION -->
+      <div class="quiz-animation-box">
+
+        <!-- PYTHON -->
+        <div class="lang python-float">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png">
+        </div>
+
+        <!-- CPP -->
+        <div class="lang cpp-float">
+          <img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png">
+        </div>
+
+        <!-- JAVA -->
+        <div class="lang java-float">
+          <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<!-- =========================
+     QUIZ PAGE
+========================== -->
+
+<div class="container hidden quiz-modern" id="quizPage">
+
+  <!-- HEADER -->
+  <div class="quiz-header-modern">
+
+    <!-- TIMER -->
+    <div id="timer">
+      Waktu : 15
+    </div>
+
+    <!-- TITLE -->
+    <div class="quiz-title-box">
+
+    <h2 id="quizTitle">
+      Kuis
+    </h2>
+
+    <img id="quizLogo" src="">
+
+    </div>
+
+    <!-- NUMBER -->
+    <div id="questionNumber">
+      1 dari 10
+    </div>
+
+  </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-container">
+      <div id="progressBar"></div>
+    </div>
+
+  <!-- BODY -->
+  <div class="quiz-body-modern">
+
+    <!-- LEFT ANSWERS -->
+    <div class="answers-side-modern">
+
+      <div id="answers"></div>
+
+    </div>
+
+    <!-- RIGHT QUESTION -->
+    <div class="question-side-modern">
+
+      <h3 id="questionText"></h3>
+
+      <button id="nextBtn"
+              onclick="nextQuestion()">
+        Next
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- =========================
+       FINISH MENU
+  ========================== -->
+
+  <div class="container hidden finish-layout" id="finishMenu">
+
+    <!-- TITLE -->
+    <h1>Kuis Selesai</h1>
+
+    <!-- LOGO -->
+    <div class="finish-logo">
+
+      <img id="finishLogo" src="">
+
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+      <!-- CORRECT -->
+      <div class="dashboard-card benar">
+
+        <h2 id="correctText">0</h2>
+
+        <p>Jawaban Benar</p>
+
+      </div>
+
+      <!-- WRONG -->
+      <div class="dashboard-card salah">
+
+        <h2 id="wrongText">0</h2>
+
+        <p>Jawaban Salah</p>
+
+      </div>
+
+      <!-- SCORE -->
+      <div class="dashboard-card nilai">
+
+        <h2 id="scoreText">0</h2>
+
+        <p>Nilai Akhir</p>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="finish-buttons">
+
+      <button onclick="restartQuiz()">
+        🔄 Kuis Ulang
+      </button>
+
+      <button onclick="showQuizMenu()">
+        ⬅ Kembali ke Kuis
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       RESULT PAGE
+  ========================== -->
+
+  <div class="container hidden" id="resultPage">
+
+    <h1>Hasil Quiz</h1>
+
+    <h2 id="scoreText"></h2>
+
+    <button onclick="backToFinishMenu()">
+      ⬅ Kembali
+    </button>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
